@@ -15,7 +15,7 @@
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/11/28",
-    "generated_at": "2026-11-28T20:35:15.779Z"
+    "generated_at": "2026-11-28T21:46:45.661Z"
   },
   "currencies": {
     "perUsd": {
@@ -67,6 +67,6 @@
   },
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
-  "updated_at": "2026-11-28T20:32:50.605Z",
+  "updated_at": "2026-11-28T21:45:45.783Z",
   "as_of": "2026-11-28"
 }
