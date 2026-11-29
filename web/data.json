@@ -1,21 +1,21 @@
 {
   "kifah": {
-    "buy": 166500,
-    "sell": 166500
+    "buy": 166700,
+    "sell": 166700
   },
   "harithiya": {},
   "kukh": {},
   "kukh_rates": {},
   "gold": {
-    "k24": 974535,
-    "k21": 852720,
-    "k18": 730900
+    "k24": 975705,
+    "k21": 853745,
+    "k18": 731775
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/11/29",
-    "generated_at": "2026-11-29T09:21:36.197Z"
+    "generated_at": "2026-11-29T11:47:10.285Z"
   },
   "currencies": {
     "perUsd": {
@@ -48,13 +48,13 @@
       "KRW": 1335.523444
     },
     "asOf": "2026-11-29",
-    "generatedAt": "2026-11-29T09:22:05.522Z",
+    "generatedAt": "2026-11-29T11:47:11.180Z",
     "source": "IQWealth"
   },
   "usd_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/fx",
-    "published_at": "2026-11-29T09:16:49.000Z",
+    "published_at": "2026-11-29T11:46:36.000Z",
     "stale": false,
     "note": "Kifah sell (IQWealth)"
   },
@@ -67,6 +67,6 @@
   },
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
-  "updated_at": "2026-11-29T09:21:05.058Z",
+  "updated_at": "2026-11-29T11:47:04.912Z",
   "as_of": "2026-11-29"
 }
