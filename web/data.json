@@ -15,7 +15,7 @@
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/11/29",
-    "generated_at": "2026-11-29T01:35:42.620Z"
+    "generated_at": "2026-11-29T02:56:58.506Z"
   },
   "currencies": {
     "perUsd": {
@@ -48,7 +48,7 @@
       "KRW": 1335.09144
     },
     "asOf": "2026-11-28",
-    "generatedAt": "2026-11-28T22:55:27.025Z",
+    "generatedAt": "2026-11-29T01:36:05.799Z",
     "source": "IQWealth"
   },
   "usd_meta": {
@@ -67,6 +67,6 @@
   },
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
-  "updated_at": "2026-11-29T01:32:43.101Z",
+  "updated_at": "2026-11-29T02:52:44.040Z",
   "as_of": "2026-11-28"
 }
