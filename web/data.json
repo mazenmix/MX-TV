@@ -7,15 +7,15 @@
   "kukh": {},
   "kukh_rates": {},
   "gold": {
-    "k24": 976550,
-    "k21": 854480,
-    "k18": 732415
+    "k24": 971710,
+    "k21": 850240,
+    "k18": 728780
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/11/30",
-    "generated_at": "2026-11-30T21:14:18.557Z"
+    "as_of": "2026/12/01",
+    "generated_at": "2026-12-01T01:43:31.132Z"
   },
   "currencies": {
     "perUsd": {
@@ -48,7 +48,7 @@
       "KRW": 1334.281525
     },
     "asOf": "2026-11-30",
-    "generatedAt": "2026-11-30T21:14:34.541Z",
+    "generatedAt": "2026-11-30T23:17:05.071Z",
     "source": "IQWealth"
   },
   "usd_meta": {
@@ -67,6 +67,6 @@
   },
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
-  "updated_at": "2026-11-30T21:11:20.419Z",
+  "updated_at": "2026-12-01T01:45:28.426Z",
   "as_of": "2026-11-30"
 }
