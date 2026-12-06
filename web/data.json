@@ -1,21 +1,23 @@
 {
   "kifah": {
-    "buy": 166650,
-    "sell": 166650
+    "buy": 167400,
+    "sell": 167400
   },
   "harithiya": {},
   "kukh": {},
   "kukh_rates": {},
+  "gailany": {},
+  "hatwan": {},
   "gold": {
-    "k24": 980235,
-    "k21": 857705,
-    "k18": 735175
+    "k18": 765960,
+    "k21": 893625,
+    "k24": 1021285
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/12/02",
-    "generated_at": "2026-12-02T15:38:11.546Z"
+    "as_of": "2026/12/06",
+    "generated_at": "2026-12-06T04:29:46.104Z"
   },
   "currencies": {
     "perUsd": {
@@ -49,24 +51,30 @@
     },
     "asOf": "2026-12-02",
     "generatedAt": "2026-12-02T15:15:38.530Z",
-    "source": "IQWealth"
+    "source": "IQWealth",
+    "stale": true
   },
   "usd_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/fx",
-    "published_at": "2026-12-02T14:24:46.000Z",
+    "published_at": "2026-12-05T18:34:37.000Z",
     "stale": false,
-    "note": "Kifah sell (IQWealth)"
+    "state": "current",
+    "note": "بورصة الكفاح · IQWealth · سعر البيع",
+    "unit": "IQD per 100 USD"
   },
   "cbi": {
     "source": "IQWealth",
+    "source_url": "https://iraqsm.com/fx",
     "rates": {
       "USD": 1510
     },
     "confirmed": "2026-10-07"
   },
+  "updated_at": "2026-12-05T18:34:37.000Z",
+  "as_of": "2026-12-05",
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
-  "updated_at": "2026-12-02T15:35:52.437Z",
-  "as_of": "2026-12-02"
+  "attribution": "Data: IQWealth — https://iraqsm.com",
+  "error": "Some non-FX IQWealth feeds unavailable"
 }
