@@ -3,6 +3,7 @@ name: Update MX Dollar market data
 on:
   schedule:
     - cron: "2,17,32,47 * * * *"
+    - cron: "5 1 * * *" # Daily upstream health check
   workflow_dispatch:
   push:
     branches: ["main"]
@@ -13,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: mx-dollar-market-refresh
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -22,6 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch latest market data
+        env:
+          DAILY_CHECK: ${{ github.event.schedule == '5 1 * * *' }}
         run: |
           python web/update_market.py
           cp web/data.json /tmp/mx-dollar-data.json
