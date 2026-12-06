@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "web/**"
+      - "!web/update_market.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
