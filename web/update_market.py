@@ -70,8 +70,10 @@ def relay_snapshot():
     meta = data["usd_meta"]
     if meta.get("source") != "IQWealth" or meta.get("source_url") != "https://iraqsm.com/fx":
         raise ValueError("Unexpected FX relay source")
-    if data.get("error") or data.get("gold_meta", {}).get("source") != "IQWealth" or data.get("currencies", {}).get("source") != "IQWealth":
-        raise ValueError("Incomplete IQWealth relay")
+    if data.get("gold_meta", {}).get("source") != "IQWealth" or data.get("currencies", {}).get("source") != "IQWealth":
+        raise ValueError("Unexpected non-FX relay source")
+    if data.get("error"):
+        print("::warning::Some non-FX feeds unavailable; only verified sections will be updated")
     # The live endpoint's updated_at is request time, not source publication.
     data["updated_at"] = meta["published_at"]
     return data
@@ -93,12 +95,38 @@ def validate(data):
     data["usd_meta"].update(stale=stale, state="stale" if stale else "current")
     return published
 
+def retain_missing_sections(data, previous):
+    # A gold or currency outage must not block a valid new FX publication.
+    if previous is None:
+        return
+    for section, meta_key, time_key in (("gold", "gold_meta", "generated_at"), ("currencies", "currencies", "generatedAt")):
+        meta = data.get(meta_key, {})
+        old_meta = previous.get(meta_key, {})
+        try:
+            stamp = parse_time(meta.get(time_key))
+            if old_meta.get(time_key) and stamp < parse_time(old_meta[time_key]):
+                raise ValueError("Older publication")
+            if stamp > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10):
+                raise ValueError("Future publication")
+            if section == "gold":
+                if not all(100000 < float(data[section][k]) < 3000000 for k in ("k18","k21","k24")):
+                    raise ValueError("Incomplete gold")
+            elif len(data[section]["perUsd"]) < 2:
+                raise ValueError("Incomplete currency book")
+        except (ValueError, TypeError, KeyError):
+            if section not in previous or old_meta.get("source") != "IQWealth":
+                raise ValueError("No verified previous " + section)
+            data[section] = previous[section].copy()
+            data[meta_key] = {**old_meta, "stale": True}
+            print("::warning::Retained last verified " + section + " publication")
+
 def main():
     previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     errors = []
     for name, fetch in (("IQWealth direct", direct_snapshot), ("MX Dollar verified live API", relay_snapshot)):
         try:
             data = fetch()
+            retain_missing_sections(data, previous)
             published = validate(data)
             if previous is not None and published < parse_time(previous["usd_meta"]["published_at"]):
                 raise ValueError("Source publication is older than saved snapshot")
@@ -114,6 +142,9 @@ def main():
         print("::warning::Verified IQWealth refresh unavailable; previous snapshot retained. " + " | ".join(errors))
         if previous is None or os.environ.get("DAILY_CHECK") == "true":
             raise RuntimeError("All verified IQWealth update paths failed")
+        if dt.datetime.now(dt.timezone.utc) - parse_time(previous["usd_meta"]["published_at"]) > dt.timedelta(hours=36) and previous["usd_meta"].get("stale") is not True:
+            previous["usd_meta"].update(stale=True, state="stale")
+            OUT.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
     if data != previous:
         OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
