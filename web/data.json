@@ -1,7 +1,7 @@
 {
   "kifah": {
-    "buy": 167300,
-    "sell": 167300
+    "buy": 167250,
+    "sell": 167250
   },
   "harithiya": {},
   "kukh": {},
@@ -9,15 +9,15 @@
   "gailany": {},
   "hatwan": {},
   "gold": {
-    "k18": 757645,
-    "k21": 883915,
-    "k24": 1010195
+    "k18": 762465,
+    "k21": 889535,
+    "k24": 1016610
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/12/07",
-    "generated_at": "2026-12-07T16:03:52.541Z"
+    "as_of": "2026/12/08",
+    "generated_at": "2026-12-07T22:44:11.016Z"
   },
   "currencies": {
     "perUsd": {
@@ -57,7 +57,7 @@
   "usd_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/fx",
-    "published_at": "2026-12-07T14:27:15.000Z",
+    "published_at": "2026-12-07T17:44:50.000Z",
     "stale": false,
     "state": "current",
     "note": "بورصة الكفاح · IQWealth · سعر البيع",
@@ -71,7 +71,7 @@
     },
     "confirmed": "2026-10-07"
   },
-  "updated_at": "2026-12-07T14:27:15.000Z",
+  "updated_at": "2026-12-07T17:44:50.000Z",
   "as_of": "2026-12-07",
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
