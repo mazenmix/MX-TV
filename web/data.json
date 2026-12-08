@@ -9,15 +9,15 @@
   "gailany": {},
   "hatwan": {},
   "gold": {
-    "k18": 762465,
-    "k21": 889535,
-    "k24": 1016610
+    "k18": 761420,
+    "k21": 888330,
+    "k24": 1015230
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/08",
-    "generated_at": "2026-12-07T22:44:11.016Z"
+    "generated_at": "2026-12-08T05:06:52.767Z"
   },
   "currencies": {
     "perUsd": {
