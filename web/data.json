@@ -9,15 +9,15 @@
   "gailany": {},
   "hatwan": {},
   "gold": {
-    "k18": 761420,
-    "k21": 888330,
-    "k24": 1015230
+    "k18": 761580,
+    "k21": 888510,
+    "k24": 1015440
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/08",
-    "generated_at": "2026-12-08T05:06:52.767Z"
+    "generated_at": "2026-12-08T07:53:47.707Z"
   },
   "currencies": {
     "perUsd": {
@@ -57,7 +57,7 @@
   "usd_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/fx",
-    "published_at": "2026-12-07T17:44:50.000Z",
+    "published_at": "2026-12-07T17:45:04.235Z",
     "stale": false,
     "state": "current",
     "note": "بورصة الكفاح · IQWealth · سعر البيع",
@@ -71,7 +71,7 @@
     },
     "confirmed": "2026-10-07"
   },
-  "updated_at": "2026-12-07T17:44:50.000Z",
+  "updated_at": "2026-12-07T17:45:04.235Z",
   "as_of": "2026-12-07",
   "source": "IQWealth",
   "source_url": "https://iraqsm.com/en",
