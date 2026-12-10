@@ -143,15 +143,15 @@
     }
   },
   "gold": {
-    "k18": 749755,
-    "k21": 874710,
-    "k24": 999670
+    "k18": 749120,
+    "k21": 873970,
+    "k24": 998825
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/10",
-    "generated_at": "2026-12-10T19:53:29.253Z"
+    "generated_at": "2026-12-10T19:56:10.655Z"
   },
   "currencies": {
     "perUsd": {
@@ -172,7 +172,7 @@
   "cbi": {
     "source": "IQWealth",
     "rates": {
-      "USD": null
+      "USD": 1510
     }
   },
   "source": "كوخ العملات",
