@@ -74,7 +74,9 @@ async function telegramRates(){
 async function marketResponse(env){
   const [tgResult,goldResult,fxResult]=await Promise.allSettled([telegramRates(),readFeed(GOLD_URL),readFeed(FX_URL)]);
   let book=tgResult.status==='fulfilled'?tgResult.value:null,backup=null;
-  if(!book){try{backup=await (await env.ASSETS.fetch(new Request('https://mxdollar.pages.dev/data.json'))).json();const ts=Date.parse(backup.usd_meta?.published_at);if(backup.usd_meta?.source==='كوخ العملات'&&backup.exchange_rates?.USD&&Date.now()-ts<=QUOTE_MAX_AGE&&ts<=Date.now()+300000)book={rates:backup.exchange_rates,published_at:backup.usd_meta.published_at};}catch{}}
+  if(!book){try{
+    try{const r=await fetch('https://raw.githubusercontent.com/mazenmix/MX-TV/main/web/data.json',{signal:AbortSignal.timeout(5000),headers:{Accept:'application/json'},cf:{cacheTtl:60,cacheEverything:true}});if(r.ok)backup=await r.json();}catch{}
+    if(!backup)backup=await (await env.ASSETS.fetch(new Request('https://mxdollar.pages.dev/data.json'))).json();const ts=Date.parse(backup.usd_meta?.published_at);if(backup.usd_meta?.source==='كوخ العملات'&&backup.exchange_rates?.USD&&Date.now()-ts<=QUOTE_MAX_AGE&&ts<=Date.now()+300000)book={rates:backup.exchange_rates,published_at:backup.usd_meta.published_at};}catch{}}
   if(!book)return Response.json({error:'تعذر جلب أسعار كوخ العملات الموثقة حالياً'},{status:503,headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}});
   const usd=book.rates.USD,stale=tgResult.status!=='fulfilled';
   const gold=goldResult.status==='fulfilled'?goldResult.value:null,fx=fxResult.status==='fulfilled'?fxResult.value:null;
