@@ -2,15 +2,23 @@
 """Save the same dated MX Money currency book used by both MX Dollar editions."""
 import datetime as dt
 import json
+import time
 import urllib.request
 from pathlib import Path
 
 def main():
     request=urllib.request.Request('https://mxdollar.pages.dev/api/market',headers={'Accept':'application/json','User-Agent':'MX-Dollar-Refresh/2.0'})
-    with urllib.request.urlopen(request,timeout=35) as response:
-        data=json.load(response)
-    if data.get('source')!='MX Money' or data.get('source_url')!='https://mxmoney.pages.dev':
-        raise ValueError('Unexpected currency source')
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(request,timeout=35) as response:
+                data=json.load(response)
+            if data.get('source')!='MX Money' or data.get('source_url')!='https://mxmoney.pages.dev':
+                raise ValueError('Expected MX Money; deployment may still be propagating')
+            break
+        except (OSError,ValueError):
+            if attempt==4:
+                raise
+            time.sleep(15)
     stamp=dt.datetime.fromisoformat(data['usd_meta']['published_at'].replace('Z','+00:00'))
     age=dt.datetime.now(dt.timezone.utc)-stamp
     if stamp.tzinfo is None or not -dt.timedelta(minutes=5)<=age<=dt.timedelta(hours=36):
