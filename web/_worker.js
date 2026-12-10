@@ -1,4 +1,4 @@
-// MX Dollar: dated Telegram cash quotes; IQWealth remains the gold source.
+// All currency prices come from MX Money; IQWealth remains the gold source.
 // Published quote time is retained; request time never replaces original publication.
 const SOURCE='https://iraqsm.com';
 const UA='Mozilla/5.0 (compatible; MazenmiX/1.0)';
@@ -38,57 +38,42 @@ function fromGold(feed){
   }
   return result;
 }
-const KUKH_URL='https://t.me/s/Kukh_alomlat';
-const QUOTE_MAX_AGE=36*3600000;
-function parseTelegramRates(html,now=Date.now()) {
-  const flags={USD:'🇺🇸',EUR:'🇪🇺',TRY:'🇹🇷',GBP:'🇬🇧',JOD:'🇯🇴',AED:'🇦🇪',SAR:'🇸🇦'};
-  const units={USD:'IQD per 100 USD',EUR:'USD per 100 EUR',GBP:'USD per 100 GBP',TRY:'TRY per 100 USD',JOD:'JOD per 100 USD',AED:'AED per 100 USD',SAR:'SAR per 100 USD'};
-  const number=v=>Number(v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٬،,]/g,''));
-  const found=[];
-  for(const raw of String(html).split('tgme_widget_message_wrap')) {
-    const published=raw.match(/datetime=["']([^"']+)["']/)?.[1];const ts=Date.parse(published||'');
-    if(!Number.isFinite(ts)||ts>now+300000||now-ts>QUOTE_MAX_AGE)continue;
-    const body=raw.match(/tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/)?.[1];if(!body)continue;
-    const text=stripHtml(body).replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'');
-    const post=raw.match(/data-post=["']([^"']+)["']/)?.[1];const rates={};
-    for(const [code,flag]of Object.entries(flags)){
-      const start=text.indexOf(flag);if(start<0)continue;
-      const ends=Object.values(flags).filter(x=>x!==flag).map(x=>text.indexOf(x,start+flag.length)).filter(x=>x>=0);
-      const block=text.slice(start,ends.length?Math.min(...ends):undefined);
-      const m=block.match(/البيع[.\s]*([0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٬،]*)[\s\S]{0,80}?(?:الشراء|لشراء|شراء)[.\s]*([0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٬،]*)/);if(!m)continue;
-      const sell=number(m[1]),buy=number(m[2]);const limits=code==='USD'?[80000,350000]:code==='TRY'?[100,30000]:[10,1000];
-      if(!Number.isFinite(sell)||!Number.isFinite(buy)||sell<limits[0]||buy<limits[0]||sell>limits[1]||buy>limits[1])continue;
-      rates[code]={buy,sell,unit:units[code],source:'كوخ العملات',source_url:KUKH_URL,post_url:post?'https://t.me/'+post:KUKH_URL,published_at:published};
-    }
-    if(rates.USD)found.push({rates,ts,published_at:published});
-  }
-  found.sort((a,b)=>b.ts-a.ts);if(!found.length)return null;
-  const rates={};for(const item of found)for(const [code,row]of Object.entries(item.rates))if(!rates[code])rates[code]=row;
-  return {...found[0],rates};
+const MONEY='https://mxmoney.pages.dev';
+async function moneyJson(path){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);
+ try{const r=await fetch(MONEY+path,{signal:c.signal,headers:{Accept:'application/json'},cf:{cacheTtl:60,cacheEverything:true}});if(!r.ok)throw Error('MX Money HTTP '+r.status);return await r.json();}finally{clearTimeout(timer)}
 }
-async function telegramRates(){
-  const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
-  try{const r=await fetch(KUKH_URL,{signal:c.signal,headers:{'User-Agent':UA,Accept:'text/html'},cf:{cacheTtl:60,cacheEverything:true}});if(!r.ok)throw Error('Telegram '+r.status);const data=parseTelegramRates(await r.text());if(!data)throw Error('No recent dated Telegram quotes');return data;}finally{clearTimeout(timer)}
+function normalizeMxMoney(fx,iqd,now=Date.now()){
+ const validTime=t=>Number.isFinite(Date.parse(t))&&Date.parse(t)<=now+300000&&now-Date.parse(t)<=36*3600000;
+ if(fx?.base!=='USD'||fx.rates?.USD!==1||!validTime(fx.updatedAt))throw Error('Invalid MX Money currency book');
+ const sell=Number(iqd?.sell??iqd?.rate),buy=Number(iqd?.buy);
+ if(!validUnit(sell)||!validUnit(buy)||!validTime(iqd?.updatedAt)||Math.round(sell*100)!==Number(iqd.perHundred))throw Error('Invalid MX Money IQD quote');
+ const rates={USD:{buy:Math.round(buy*100),sell:Math.round(sell*100),unit:'IQD per 100 USD',source:'MX Money',published_at:iqd.updatedAt}};
+ for(const code of ['EUR','GBP','TRY','AED','SAR']){
+  const value=Number(fx.rates[code]);if(!Number.isFinite(value)||value<=0)throw Error('Missing MX Money '+code);
+  const inverse=code==='EUR'||code==='GBP';rates[code]={rate:inverse?100/value:100*value,unit:inverse?'USD per 100 '+code:code+' per 100 USD',kind:'reference',source:'MX Money',published_at:fx.updatedAt};
+ }
+ return {kifah:{buy:rates.USD.buy,sell:rates.USD.sell},exchange_rates:rates,
+  currencies:{perUsd:fx.rates,generatedAt:fx.updatedAt,source:'MX Money'},
+  usd_meta:{source:'MX Money',source_url:MONEY+'/api/iqd',published_at:iqd.updatedAt,stale:iqd.stale===true,state:iqd.stale?'stale':'current',unit:'IQD per 100 USD'},source:'MX Money',source_url:MONEY,updated_at:iqd.updatedAt};
 }
-
 async function marketResponse(env){
-  const [tgResult,goldResult,fxResult]=await Promise.allSettled([telegramRates(),readFeed(GOLD_URL),readFeed(FX_URL)]);
-  let book=tgResult.status==='fulfilled'?tgResult.value:null,backup=null;
-  if(!book){try{
-    try{const r=await fetch('https://raw.githubusercontent.com/mazenmix/MX-TV/main/web/data.json',{signal:AbortSignal.timeout(5000),headers:{Accept:'application/json'},cf:{cacheTtl:60,cacheEverything:true}});if(r.ok)backup=await r.json();}catch{}
-    if(!backup)backup=await (await env.ASSETS.fetch(new Request('https://mxdollar.pages.dev/data.json'))).json();const ts=Date.parse(backup.usd_meta?.published_at);if(backup.usd_meta?.source==='كوخ العملات'&&backup.exchange_rates?.USD&&Date.now()-ts<=QUOTE_MAX_AGE&&ts<=Date.now()+300000)book={rates:backup.exchange_rates,published_at:backup.usd_meta.published_at};}catch{}}
-  if(!book)return Response.json({error:'تعذر جلب أسعار كوخ العملات الموثقة حالياً'},{status:503,headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}});
-  const usd=book.rates.USD,stale=tgResult.status!=='fulfilled';
-  const gold=goldResult.status==='fulfilled'?goldResult.value:null,fx=fxResult.status==='fulfilled'?fxResult.value:null;
-  const payload={kifah:{buy:usd.buy,sell:usd.sell},kukh:{...usd},kukh_rates:book.rates,exchange_rates:book.rates,
-    gold:gold?fromGold(gold):backup?.gold||{},gold_meta:gold?{source:'IQWealth',source_url:SOURCE+'/gold',as_of:gold.asOf,generated_at:gold.generatedAt}: {...backup?.gold_meta,stale:true},
-    currencies:{perUsd:{USD:1},source:'كوخ العملات',generatedAt:book.published_at},
-    usd_meta:{source:'كوخ العملات',source_url:usd.post_url||KUKH_URL,published_at:book.published_at,stale,state:stale?'stale':'current',unit:'IQD per 100 USD',note:'كوخ العملات · بيع وشراء الدولار'},
-    cbi:{source:'IQWealth',rates:{USD:fx?.official?.cbi||null}},source:'كوخ العملات',source_url:KUKH_URL,updated_at:book.published_at};
-  return Response.json(payload,{headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}});
+ const [fx,iqd,gold]=await Promise.allSettled([moneyJson('/api/rates'),moneyJson('/api/iqd'),readFeed(GOLD_URL)]);
+ let data;
+ try{if(fx.status!=='fulfilled'||iqd.status!=='fulfilled')throw Error('MX Money unavailable');data=normalizeMxMoney(fx.value,iqd.value);}catch{
+  let backup;
+  try{const r=await fetch('https://raw.githubusercontent.com/mazenmix/MX-TV/main/web/data.json',{signal:AbortSignal.timeout(5000),headers:{Accept:'application/json'},cf:{cacheTtl:60,cacheEverything:true}});if(r.ok)backup=await r.json();}catch{}
+  if(!backup)try{backup=await (await env.ASSETS.fetch(new Request('https://mxdollar.pages.dev/data.json'))).json();}catch{}
+  const ts=Date.parse(backup?.usd_meta?.published_at);
+  if(backup?.source!=='MX Money'||!Number.isFinite(ts)||ts>Date.now()+300000||Date.now()-ts>36*3600000)return Response.json({error:'MX Money prices temporarily unavailable'},{status:503,headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}});
+  data={...backup,usd_meta:{...backup.usd_meta,stale:true,state:'stale'}};
+ }
+ if(gold.status==='fulfilled'){data.gold=fromGold(gold.value);data.gold_meta={source:'IQWealth',source_url:SOURCE+'/gold',as_of:gold.value.asOf,generated_at:gold.value.generatedAt};}
+ else if(!data.gold){data.gold={};data.gold_meta={source:'IQWealth',stale:true};}
+ return Response.json(data,{headers:{'Cache-Control':'no-store','Access-Control-Allow-Origin':'*'}});
 }
 async function betaPageResponse(request,env){
-  // Both editions read the same dated Telegram currency book via /api/market.
+  // Both editions read the same MX Money currency book via /api/market.
   try{
     const r=await fetch('https://raw.githubusercontent.com/mazenmix/MX-TV/main/web/beta.html?t='+Date.now(),
       {cache:'no-store',headers:{Accept:'text/html','Cache-Control':'no-cache'}});
@@ -160,7 +145,7 @@ async function fuelReferenceResponse(request,ctx){
   return response;
 }
 
-export {parseTelegramRates};
+export {normalizeMxMoney};
 export default {
   async fetch(request,env,ctx){
     const url=new URL(request.url);
