@@ -51,11 +51,14 @@ function normalizeMxMoney(fx,iqd,now=Date.now()){
  const rates={USD:{buy:Math.round(buy*100),sell:Math.round(sell*100),unit:'IQD per 100 USD',source:'MX Money',published_at:iqd.updatedAt}};
  for(const code of ['EUR','GBP','TRY','AED','SAR']){
   const value=Number(fx.rates[code]);if(!Number.isFinite(value)||value<=0)throw Error('Missing MX Money '+code);
-  const inverse=code==='EUR'||code==='GBP';rates[code]={rate:inverse?100/value:100*value,unit:inverse?'USD per 100 '+code:code+' per 100 USD',kind:'reference',source:'MX Money',published_at:fx.updatedAt};
+  const inverse=code==='EUR'||code==='GBP',rate=inverse?100/value:100*value;
+  // Earlier open beta tabs read buy/sell. Keep aliases to the SAME reference
+  // price, with no invented spread; current clients use rate + kind instead.
+  rates[code]={rate,buy:rate,sell:rate,spread:null,unit:inverse?'USD per 100 '+code:code+' per 100 USD',kind:'reference',source:'MX Money',published_at:fx.updatedAt};
  }
  return {kifah:{buy:rates.USD.buy,sell:rates.USD.sell},exchange_rates:rates,
   currencies:{perUsd:fx.rates,generatedAt:fx.updatedAt,source:'MX Money'},
-  usd_meta:{source:'MX Money',source_url:MONEY+'/api/iqd',published_at:iqd.updatedAt,stale:iqd.stale===true,state:iqd.stale?'stale':'current',unit:'IQD per 100 USD'},source:'MX Money',source_url:MONEY,updated_at:iqd.updatedAt};
+  usd_meta:{source:'MX Money · العملات الأخرى أسعار مرجعية',source_url:MONEY+'/api/iqd',published_at:iqd.updatedAt,stale:iqd.stale===true,state:iqd.stale?'stale':'current',unit:'IQD per 100 USD'},source:'MX Money',source_url:MONEY,updated_at:iqd.updatedAt};
 }
 async function marketResponse(env){
  const [fx,iqd,gold]=await Promise.allSettled([moneyJson('/api/rates'),moneyJson('/api/iqd'),readFeed(GOLD_URL)]);
