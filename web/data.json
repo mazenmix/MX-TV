@@ -13,6 +13,9 @@
     },
     "EUR": {
       "rate": 108.80741631349593,
+      "buy": 108.80741631349593,
+      "sell": 108.80741631349593,
+      "spread": null,
       "unit": "USD per 100 EUR",
       "kind": "reference",
       "source": "MX Money",
@@ -20,6 +23,9 @@
     },
     "GBP": {
       "rate": 130.42638995403775,
+      "buy": 130.42638995403775,
+      "sell": 130.42638995403775,
+      "spread": null,
       "unit": "USD per 100 GBP",
       "kind": "reference",
       "source": "MX Money",
@@ -27,6 +33,9 @@
     },
     "TRY": {
       "rate": 5109.4721,
+      "buy": 5109.4721,
+      "sell": 5109.4721,
+      "spread": null,
       "unit": "TRY per 100 USD",
       "kind": "reference",
       "source": "MX Money",
@@ -34,6 +43,9 @@
     },
     "AED": {
       "rate": 367.25,
+      "buy": 367.25,
+      "sell": 367.25,
+      "spread": null,
       "unit": "AED per 100 USD",
       "kind": "reference",
       "source": "MX Money",
@@ -41,6 +53,9 @@
     },
     "SAR": {
       "rate": 375,
+      "buy": 375,
+      "sell": 375,
+      "spread": null,
       "unit": "SAR per 100 USD",
       "kind": "reference",
       "source": "MX Money",
@@ -161,7 +176,7 @@
       "PAB": 1,
       "PEN": 3.465758,
       "PGK": 4.507785,
-      "PHP": 64.3,
+      "PHP": 64.2,
       "PKR": 278.67499999999995,
       "PLN": 4.088068,
       "PYG": 6304.678986,
@@ -219,7 +234,7 @@
     "source": "MX Money"
   },
   "usd_meta": {
-    "source": "MX Money",
+    "source": "MX Money · العملات الأخرى أسعار مرجعية",
     "source_url": "https://mxmoney.pages.dev/api/iqd",
     "published_at": "2026-12-10T18:31:30.000Z",
     "stale": false,
@@ -230,14 +245,14 @@
   "source_url": "https://mxmoney.pages.dev",
   "updated_at": "2026-12-10T18:31:30.000Z",
   "gold": {
-    "k18": 748805,
-    "k21": 873605,
-    "k24": 998410
+    "k18": 745530,
+    "k21": 869790,
+    "k24": 994040
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/12/10",
-    "generated_at": "2026-12-10T20:00:07.476Z"
+    "as_of": "2026/12/11",
+    "generated_at": "2026-12-10T22:23:06.627Z"
   }
 }
