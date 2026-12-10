@@ -1,80 +1,181 @@
 {
   "kifah": {
-    "buy": 168100,
-    "sell": 168100
+    "buy": 167800,
+    "sell": 168250
   },
-  "harithiya": {},
-  "kukh": {},
-  "kukh_rates": {},
-  "gailany": {},
-  "hatwan": {},
+  "kukh": {
+    "buy": 167800,
+    "sell": 168250,
+    "unit": "IQD per 100 USD",
+    "source": "كوخ العملات",
+    "source_url": "https://t.me/s/Kukh_alomlat",
+    "post_url": "https://t.me/Kukh_alomlat/16420",
+    "published_at": "2026-12-10T16:50:34+00:00"
+  },
+  "kukh_rates": {
+    "USD": {
+      "buy": 167800,
+      "sell": 168250,
+      "unit": "IQD per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "EUR": {
+      "buy": 107,
+      "sell": 108,
+      "unit": "USD per 100 EUR",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "TRY": {
+      "buy": 5200,
+      "sell": 5000,
+      "unit": "TRY per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "GBP": {
+      "buy": 126,
+      "sell": 129,
+      "unit": "USD per 100 GBP",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "JOD": {
+      "buy": 71,
+      "sell": 70,
+      "unit": "JOD per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "AED": {
+      "buy": 375,
+      "sell": 365,
+      "unit": "AED per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "SAR": {
+      "buy": 380,
+      "sell": 375,
+      "unit": "SAR per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    }
+  },
+  "exchange_rates": {
+    "USD": {
+      "buy": 167800,
+      "sell": 168250,
+      "unit": "IQD per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "EUR": {
+      "buy": 107,
+      "sell": 108,
+      "unit": "USD per 100 EUR",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "TRY": {
+      "buy": 5200,
+      "sell": 5000,
+      "unit": "TRY per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "GBP": {
+      "buy": 126,
+      "sell": 129,
+      "unit": "USD per 100 GBP",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "JOD": {
+      "buy": 71,
+      "sell": 70,
+      "unit": "JOD per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "AED": {
+      "buy": 375,
+      "sell": 365,
+      "unit": "AED per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    },
+    "SAR": {
+      "buy": 380,
+      "sell": 375,
+      "unit": "SAR per 100 USD",
+      "source": "كوخ العملات",
+      "source_url": "https://t.me/s/Kukh_alomlat",
+      "post_url": "https://t.me/Kukh_alomlat/16420",
+      "published_at": "2026-12-10T16:50:34+00:00"
+    }
+  },
   "gold": {
-    "k18": 760875,
-    "k21": 887685,
-    "k24": 1014495
+    "k18": 749755,
+    "k21": 874710,
+    "k24": 999670
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/10",
-    "generated_at": "2026-12-10T15:16:38.975Z"
+    "generated_at": "2026-12-10T19:53:29.253Z"
   },
   "currencies": {
     "perUsd": {
-      "USD": 1,
-      "EUR": 0.919351,
-      "GBP": 0.767414,
-      "TRY": 50.838001,
-      "AED": 3.6725,
-      "SAR": 3.75,
-      "KWD": 0.309457,
-      "JOD": 0.709,
-      "QAR": 3.64,
-      "BHD": 0.376,
-      "OMR": 0.384497,
-      "EGP": 54.078397,
-      "IRR": 1863813.819082,
-      "SYP": 121.778272,
-      "LBP": 89500.0,
-      "CNY": 6.677358,
-      "JPY": 160.36042,
-      "INR": 92.593225,
-      "PKR": 276.750176,
-      "RUB": 82.781655,
-      "CHF": 0.845483,
-      "CAD": 1.426232,
-      "AUD": 1.508735,
-      "SEK": 10.297565,
-      "NOK": 9.81403,
-      "MYR": 4.132666,
-      "KRW": 1327.176888
+      "USD": 1
     },
-    "asOf": "2026-12-02",
-    "generatedAt": "2026-12-02T15:15:38.530Z",
-    "source": "IQWealth",
-    "stale": true
+    "source": "كوخ العملات",
+    "generatedAt": "2026-12-10T16:50:34+00:00"
   },
   "usd_meta": {
-    "source": "IQWealth",
-    "source_url": "https://iraqsm.com/fx",
-    "published_at": "2026-12-10T13:29:33.000Z",
+    "source": "كوخ العملات",
+    "source_url": "https://t.me/Kukh_alomlat/16420",
+    "published_at": "2026-12-10T16:50:34+00:00",
     "stale": false,
     "state": "current",
-    "note": "بورصة الكفاح · IQWealth · سعر البيع",
-    "unit": "IQD per 100 USD"
+    "unit": "IQD per 100 USD",
+    "note": "كوخ العملات · بيع وشراء الدولار"
   },
   "cbi": {
     "source": "IQWealth",
-    "source_url": "https://iraqsm.com/fx",
     "rates": {
-      "USD": 1510
-    },
-    "confirmed": "2026-10-07"
+      "USD": null
+    }
   },
-  "updated_at": "2026-12-10T13:29:33.000Z",
-  "as_of": "2026-12-10",
-  "source": "IQWealth",
-  "source_url": "https://iraqsm.com/en",
-  "attribution": "Data: IQWealth — https://iraqsm.com",
-  "error": "Some non-FX IQWealth feeds unavailable"
+  "source": "كوخ العملات",
+  "source_url": "https://t.me/s/Kukh_alomlat",
+  "updated_at": "2026-12-10T16:50:34+00:00"
 }

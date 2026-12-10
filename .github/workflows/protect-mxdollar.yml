@@ -5,6 +5,8 @@ on:
     paths:
       - web/index.html
       - web/beta.html
+      - web/_worker.js
+      - scripts/telegram-market.test.mjs
       - scripts/protect-mxdollar.cjs
       - .github/workflows/protect-mxdollar.yml
   workflow_dispatch:
@@ -15,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   protect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +28,8 @@ jobs:
           node-version: 22
       - name: Install minifier, obfuscator, and browser tests
         run: npm install --no-save --no-package-lock --no-audit --no-fund javascript-obfuscator@4.1.1 html-minifier-terser@7.2.0 clean-css@5.3.3 playwright@1.58.2
+      - name: Check dated Telegram currency parsing
+        run: node --test scripts/telegram-market.test.mjs
       - name: Protect standard and expanded HTML
         run: node scripts/protect-mxdollar.cjs
       - name: Validate standalone production assets
