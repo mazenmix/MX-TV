@@ -1,15 +1,15 @@
 {
   "kifah": {
-    "buy": 168200,
-    "sell": 168200
+    "buy": 168100,
+    "sell": 168100
   },
   "exchange_rates": {
     "USD": {
-      "buy": 168200,
-      "sell": 168200,
+      "buy": 168100,
+      "sell": 168100,
       "unit": "IQD per 100 USD",
       "source": "MX Money",
-      "published_at": "2026-12-16T15:23:29.000Z"
+      "published_at": "2026-12-16T18:54:40.000Z"
     },
     "EUR": {
       "rate": 107.55718277622299,
@@ -19,7 +19,7 @@
       "unit": "USD per 100 EUR",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-16T14:22:12.277497Z"
+      "published_at": "2026-12-16T22:16:08.098861Z"
     },
     "GBP": {
       "rate": 128.3929440373675,
@@ -29,7 +29,7 @@
       "unit": "USD per 100 GBP",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-16T14:22:12.277497Z"
+      "published_at": "2026-12-16T22:16:08.098861Z"
     },
     "TRY": {
       "rate": 5127.3342999999995,
@@ -39,7 +39,7 @@
       "unit": "TRY per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-16T14:22:12.277497Z"
+      "published_at": "2026-12-16T22:16:08.098861Z"
     },
     "AED": {
       "rate": 367.25,
@@ -49,7 +49,7 @@
       "unit": "AED per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-16T14:22:12.277497Z"
+      "published_at": "2026-12-16T22:16:08.098861Z"
     },
     "SAR": {
       "rate": 375,
@@ -59,7 +59,7 @@
       "unit": "SAR per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-16T14:22:12.277497Z"
+      "published_at": "2026-12-16T22:16:08.098861Z"
     }
   },
   "currencies": {
@@ -71,7 +71,7 @@
       "AMD": 359.270566,
       "ANG": 1.79,
       "AOA": 932.05698,
-      "ARS": 1685,
+      "ARS": 1690,
       "AUD": 1.553391,
       "AWG": 1.79,
       "AZN": 1.701435,
@@ -131,7 +131,7 @@
       "ILS": 3.380885,
       "IMP": 0.778826,
       "INR": 92.078227,
-      "IRR": 2865000,
+      "IRR": 2875000,
       "ISK": 127.256814,
       "JEP": 0.778826,
       "JMD": 158.985223,
@@ -167,7 +167,7 @@
       "MYR": 4.179743,
       "MZN": 63.715956,
       "NAD": 17.621186,
-      "NGN": 1520,
+      "NGN": 1519.25,
       "NIO": 36.843999,
       "NOK": 10.096643,
       "NPR": 147.337664,
@@ -230,29 +230,29 @@
       "ZWG": 26.4134,
       "ZWL": 26.4134
     },
-    "generatedAt": "2026-12-16T14:22:12.277497Z",
+    "generatedAt": "2026-12-16T22:16:08.098861Z",
     "source": "MX Money"
   },
   "usd_meta": {
     "source": "MX Money · العملات الأخرى أسعار مرجعية",
     "source_url": "https://mxmoney.pages.dev/api/iqd",
-    "published_at": "2026-12-16T15:23:29.000Z",
+    "published_at": "2026-12-16T18:54:40.000Z",
     "stale": false,
     "state": "current",
     "unit": "IQD per 100 USD"
   },
   "source": "MX Money",
   "source_url": "https://mxmoney.pages.dev",
-  "updated_at": "2026-12-16T15:23:29.000Z",
+  "updated_at": "2026-12-16T18:54:40.000Z",
   "gold": {
-    "k18": 734680,
-    "k21": 857125,
-    "k24": 979575
+    "k18": 742090,
+    "k21": 865775,
+    "k24": 989455
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/12/16",
-    "generated_at": "2026-12-16T17:36:46.055Z"
+    "as_of": "2026/12/17",
+    "generated_at": "2026-12-16T23:06:25.138Z"
   }
 }
