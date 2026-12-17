@@ -245,14 +245,14 @@
   "source_url": "https://mxmoney.pages.dev",
   "updated_at": "2026-12-17T12:57:03.763Z",
   "gold": {
-    "k18": 752455,
-    "k21": 877865,
-    "k24": 1003270
+    "k18": 750840,
+    "k21": 875980,
+    "k24": 1001120
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/12/17",
-    "generated_at": "2026-12-17T20:49:30.063Z"
+    "as_of": "2026/12/18",
+    "generated_at": "2026-12-17T21:05:34.917Z"
   }
 }
