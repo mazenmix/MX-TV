@@ -19,7 +19,7 @@
       "unit": "USD per 100 EUR",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T02:38:52.775005Z"
+      "published_at": "2026-12-18T08:49:23.082853Z"
     },
     "GBP": {
       "rate": 127.79618042775938,
@@ -29,7 +29,7 @@
       "unit": "USD per 100 GBP",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T02:38:52.775005Z"
+      "published_at": "2026-12-18T08:49:23.082853Z"
     },
     "TRY": {
       "rate": 5138.742700000001,
@@ -39,7 +39,7 @@
       "unit": "TRY per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T02:38:52.775005Z"
+      "published_at": "2026-12-18T08:49:23.082853Z"
     },
     "AED": {
       "rate": 367.25,
@@ -49,7 +49,7 @@
       "unit": "AED per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T02:38:52.775005Z"
+      "published_at": "2026-12-18T08:49:23.082853Z"
     },
     "SAR": {
       "rate": 375,
@@ -59,7 +59,7 @@
       "unit": "SAR per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T02:38:52.775005Z"
+      "published_at": "2026-12-18T08:49:23.082853Z"
     }
   },
   "currencies": {
@@ -176,8 +176,8 @@
       "PAB": 1,
       "PEN": 3.470079,
       "PGK": 4.51295,
-      "PHP": 64.3,
-      "PKR": 278.075,
+      "PHP": 64.35,
+      "PKR": 277.975,
       "PLN": 4.153996,
       "PYG": 6245.668543,
       "QAR": 3.64,
@@ -230,7 +230,7 @@
       "ZWG": 26.3704,
       "ZWL": 26.3704
     },
-    "generatedAt": "2026-12-18T02:38:52.775005Z",
+    "generatedAt": "2026-12-18T08:49:23.082853Z",
     "source": "MX Money"
   },
   "usd_meta": {
@@ -245,14 +245,14 @@
   "source_url": "https://mxmoney.pages.dev",
   "updated_at": "2026-12-17T20:11:36.000Z",
   "gold": {
-    "k18": 745670,
-    "k21": 869945,
-    "k24": 994225
+    "k18": 741255,
+    "k21": 864800,
+    "k24": 988345
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/18",
-    "generated_at": "2026-12-18T06:27:28.847Z"
+    "generated_at": "2026-12-18T11:09:27.751Z"
   }
 }
