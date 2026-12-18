@@ -19,7 +19,7 @@
       "unit": "USD per 100 EUR",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T15:26:33.128281Z"
+      "published_at": "2026-12-18T23:33:10.327663Z"
     },
     "GBP": {
       "rate": 127.79618042775938,
@@ -29,7 +29,7 @@
       "unit": "USD per 100 GBP",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T15:26:33.128281Z"
+      "published_at": "2026-12-18T23:33:10.327663Z"
     },
     "TRY": {
       "rate": 5138.742700000001,
@@ -39,7 +39,7 @@
       "unit": "TRY per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T15:26:33.128281Z"
+      "published_at": "2026-12-18T23:33:10.327663Z"
     },
     "AED": {
       "rate": 367.25,
@@ -49,7 +49,7 @@
       "unit": "AED per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T15:26:33.128281Z"
+      "published_at": "2026-12-18T23:33:10.327663Z"
     },
     "SAR": {
       "rate": 375,
@@ -59,7 +59,7 @@
       "unit": "SAR per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-18T15:26:33.128281Z"
+      "published_at": "2026-12-18T23:33:10.327663Z"
     }
   },
   "currencies": {
@@ -167,7 +167,7 @@
       "MYR": 4.182155,
       "MZN": 63.780513,
       "NAD": 17.684662,
-      "NGN": 1530,
+      "NGN": 1524.25,
       "NIO": 36.731555,
       "NOK": 10.030491,
       "NPR": 147.816275,
@@ -230,7 +230,7 @@
       "ZWG": 26.3704,
       "ZWL": 26.3704
     },
-    "generatedAt": "2026-12-18T15:26:33.128281Z",
+    "generatedAt": "2026-12-18T23:33:10.327663Z",
     "source": "MX Money"
   },
   "usd_meta": {
@@ -245,14 +245,14 @@
   "source_url": "https://mxmoney.pages.dev",
   "updated_at": "2026-12-18T13:14:00.000Z",
   "gold": {
-    "k18": 741395,
-    "k21": 864960,
-    "k24": 988520
+    "k18": 741760,
+    "k21": 865385,
+    "k24": 989010
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/19",
-    "generated_at": "2026-12-18T21:46:22.763Z"
+    "generated_at": "2026-12-18T23:54:50.766Z"
   }
 }
