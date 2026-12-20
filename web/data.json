@@ -9,7 +9,7 @@
       "sell": 168600,
       "unit": "IQD per 100 USD",
       "source": "MX Money",
-      "published_at": "2026-12-20T14:58:03.025Z"
+      "published_at": "2026-12-20T16:53:02.984Z"
     },
     "EUR": {
       "rate": 106.8827122557062,
@@ -236,23 +236,23 @@
   "usd_meta": {
     "source": "MX Money · العملات الأخرى أسعار مرجعية",
     "source_url": "https://mxmoney.pages.dev/api/iqd",
-    "published_at": "2026-12-20T14:58:03.025Z",
+    "published_at": "2026-12-20T16:53:02.984Z",
     "stale": false,
     "state": "current",
     "unit": "IQD per 100 USD"
   },
   "source": "MX Money",
   "source_url": "https://mxmoney.pages.dev",
-  "updated_at": "2026-12-20T14:58:03.025Z",
+  "updated_at": "2026-12-20T16:53:02.984Z",
   "gold": {
-    "k18": 743525,
-    "k21": 867445,
-    "k24": 991365
+    "k18": 743965,
+    "k21": 867960,
+    "k24": 991950
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/20",
-    "generated_at": "2026-12-20T17:25:53.193Z"
+    "generated_at": "2026-12-20T18:55:20.716Z"
   }
 }
