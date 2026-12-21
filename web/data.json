@@ -1,15 +1,15 @@
 {
   "kifah": {
-    "buy": 168700,
-    "sell": 168700
+    "buy": 168650,
+    "sell": 168650
   },
   "exchange_rates": {
     "USD": {
-      "buy": 168700,
-      "sell": 168700,
+      "buy": 168650,
+      "sell": 168650,
       "unit": "IQD per 100 USD",
       "source": "MX Money",
-      "published_at": "2026-12-20T17:50:35.000Z"
+      "published_at": "2026-12-20T20:59:28.000Z"
     },
     "EUR": {
       "rate": 106.8311010974759,
@@ -236,23 +236,23 @@
   "usd_meta": {
     "source": "MX Money · العملات الأخرى أسعار مرجعية",
     "source_url": "https://mxmoney.pages.dev/api/iqd",
-    "published_at": "2026-12-20T17:50:35.000Z",
+    "published_at": "2026-12-20T20:59:28.000Z",
     "stale": false,
     "state": "current",
     "unit": "IQD per 100 USD"
   },
   "source": "MX Money",
   "source_url": "https://mxmoney.pages.dev",
-  "updated_at": "2026-12-20T17:50:35.000Z",
+  "updated_at": "2026-12-20T20:59:28.000Z",
   "gold": {
-    "k18": 746005,
-    "k21": 870335,
-    "k24": 994670
+    "k18": 743445,
+    "k21": 867350,
+    "k24": 991260
   },
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2026/12/21",
-    "generated_at": "2026-12-21T05:14:21.810Z"
+    "generated_at": "2026-12-21T07:04:22.661Z"
   }
 }
