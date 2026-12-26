@@ -19,7 +19,7 @@
       "unit": "USD per 100 EUR",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-25T19:11:08.191008Z"
+      "published_at": "2026-12-25T23:27:01.915834Z"
     },
     "GBP": {
       "rate": 127.82264352565528,
@@ -29,7 +29,7 @@
       "unit": "USD per 100 GBP",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-25T19:11:08.191008Z"
+      "published_at": "2026-12-25T23:27:01.915834Z"
     },
     "TRY": {
       "rate": 5161.5627,
@@ -39,7 +39,7 @@
       "unit": "TRY per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-25T19:11:08.191008Z"
+      "published_at": "2026-12-25T23:27:01.915834Z"
     },
     "AED": {
       "rate": 367.25,
@@ -49,7 +49,7 @@
       "unit": "AED per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-25T19:11:08.191008Z"
+      "published_at": "2026-12-25T23:27:01.915834Z"
     },
     "SAR": {
       "rate": 375,
@@ -59,7 +59,7 @@
       "unit": "SAR per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2026-12-25T19:11:08.191008Z"
+      "published_at": "2026-12-25T23:27:01.915834Z"
     }
   },
   "currencies": {
@@ -230,7 +230,7 @@
       "ZWG": 26.3563,
       "ZWL": 26.3563
     },
-    "generatedAt": "2026-12-25T19:11:08.191008Z",
+    "generatedAt": "2026-12-25T23:27:01.915834Z",
     "source": "MX Money"
   },
   "usd_meta": {
@@ -252,7 +252,7 @@
   "gold_meta": {
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
-    "as_of": "2026/12/25",
-    "generated_at": "2026-12-25T20:35:42.538Z"
+    "as_of": "2026/12/26",
+    "generated_at": "2026-12-26T00:11:43.828Z"
   }
 }
