@@ -19,7 +19,7 @@
       "unit": "USD per 100 EUR",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2027-01-01T09:05:34.194637Z"
+      "published_at": "2027-01-01T17:19:09.075252Z"
     },
     "GBP": {
       "rate": 126.9475338537336,
@@ -29,7 +29,7 @@
       "unit": "USD per 100 GBP",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2027-01-01T09:05:34.194637Z"
+      "published_at": "2027-01-01T17:19:09.075252Z"
     },
     "TRY": {
       "rate": 5185.3303,
@@ -39,7 +39,7 @@
       "unit": "TRY per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2027-01-01T09:05:34.194637Z"
+      "published_at": "2027-01-01T17:19:09.075252Z"
     },
     "AED": {
       "rate": 367.25,
@@ -49,7 +49,7 @@
       "unit": "AED per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2027-01-01T09:05:34.194637Z"
+      "published_at": "2027-01-01T17:19:09.075252Z"
     },
     "SAR": {
       "rate": 375,
@@ -59,7 +59,7 @@
       "unit": "SAR per 100 USD",
       "kind": "reference",
       "source": "MX Money",
-      "published_at": "2027-01-01T09:05:34.194637Z"
+      "published_at": "2027-01-01T17:19:09.075252Z"
     }
   },
   "currencies": {
@@ -177,7 +177,7 @@
       "PEN": 3.502748,
       "PGK": 4.530806,
       "PHP": 64.45,
-      "PKR": 278,
+      "PKR": 277.925,
       "PLN": 4.197765,
       "PYG": 6208.904713,
       "QAR": 3.64,
@@ -230,7 +230,7 @@
       "ZWG": 2,
       "ZWL": 2
     },
-    "generatedAt": "2027-01-01T09:05:34.194637Z",
+    "generatedAt": "2027-01-01T17:19:09.075252Z",
     "source": "MX Money"
   },
   "usd_meta": {
@@ -253,6 +253,6 @@
     "source": "IQWealth",
     "source_url": "https://iraqsm.com/gold",
     "as_of": "2027/01/01",
-    "generated_at": "2027-01-01T17:14:30.036Z"
+    "generated_at": "2027-01-01T18:18:23.266Z"
   }
 }
